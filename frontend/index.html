@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Eridani AI | Stock Research
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         SPACE BACKGROUND
+    ====================================================== -->
+
+    <div class="space-background">
+
+        <div class="nebula nebula-one"></div>
+
+        <div class="nebula nebula-two"></div>
+
+        <div class="space-orb"></div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            ✦ ERIDANI AI
+        </div>
+
+        <div class="nav-right">
+
+            <span>
+                Market
+            </span>
+
+            <span>
+                Fundamentals
+            </span>
+
+            <span>
+                AI Insights
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="container">
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero">
+
+            <div class="tagline">
+                AI-POWERED MARKET INTELLIGENCE
+            </div>
+
+
+            <h1>
+                Research Stocks<br>
+                <span>Smarter.</span>
+            </h1>
+
+
+            <p class="description">
+
+                Eridani AI analyzes market data, financial
+                fundamentals, historical performance and
+                growth metrics to help you understand stocks
+                more intelligently.
+
+            </p>
+
+
+
+            <!-- =================================================
+                 STOCK SEARCH
+            ================================================== -->
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="stockInput"
+                    placeholder="Enter stock symbol e.g. TCS.NS"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="analyzeBtn"
+                    type="button"
+                >
+                    Analyze
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SEARCH MESSAGE
+            ================================================== -->
+
+            <div
+                id="stockMessage"
+                style="
+                    display: none;
+                    width: 100%;
+                    margin-top: 15px;
+                    text-align: center;
+                    color: #ffffff;
+                    font-size: 16px;
+                    font-weight: bold;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    padding: 0;
+                "
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section
+            class="dashboard"
+            id="dashboard"
+        >
+
+
+            <!-- =================================================
+                 COMPANY HEADER
+            ================================================== -->
+
+            <div
+                class="company-header"
+            >
+
+                <!-- COMPANY NAME -->
+
+                <div>
+
+                    <div class="small-label">
+                        STOCK ANALYSIS
+                    </div>
+
+                    <h2 id="companyName"></h2>
+
+                    <p id="tickerName"></p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TOP RIGHT CONTROLS
+                ================================================== -->
+
+                <div
+                    style="
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-end;
+                        gap: 10px;
+                        min-width: 180px;
+                    "
+                >
+
+                    <!-- ASK ERIDANI AI BUTTON -->
+
+                    <button
+                        id="askAiBtn"
+                        type="button"
+                        style="
+                            display: none;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 8px;
+                            padding: 12px 20px;
+                            border: none;
+                            border-radius: 10px;
+                            background: linear-gradient(
+                                135deg,
+                                #5b5bf7,
+                                #7c4dff
+                            );
+                            color: #ffffff;
+                            font-size: 15px;
+                            font-weight: 800;
+                            letter-spacing: 0.2px;
+                            cursor: pointer;
+                            box-shadow:
+                                0 8px 24px
+                                rgba(91, 91, 247, 0.35);
+                            transition:
+                                transform 0.2s ease,
+                                box-shadow 0.2s ease,
+                                opacity 0.2s ease;
+                            white-space: nowrap;
+                        "
+                    >
+
+                        <span
+                            aria-hidden="true"
+                            style="
+                                font-size: 18px;
+                                line-height: 1;
+                            "
+                        >
+                            ✦
+                        </span>
+
+                        Ask Eridani AI
+
+                    </button>
+
+
+
+                    <!-- LIVE DATA -->
+
+                    <div class="status">
+
+                        ● LIVE DATA
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BASIC METRICS
+            ================================================== -->
+
+            <div class="metrics">
+
+                <div class="metric-card">
+
+                    <p>
+                        Current Price
+                    </p>
+
+                    <h3 id="currentPrice"></h3>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <p>
+                        5-Year Return
+                    </p>
+
+                    <h3 id="fiveYearReturn"></h3>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <p>
+                        Volatility
+                    </p>
+
+                    <h3 id="volatility"></h3>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <p>
+                        Max Drawdown
+                    </p>
+
+                    <h3 id="drawdown"></h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STOCK CHART
+            ================================================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="small-label">
+                            MARKET PERFORMANCE
+                        </div>
+
+                        <h2 id="chartTitle">
+                            Price History
+                        </h2>
+
+                    </div>
+
+
+                    <select id="periodSelect">
+
+                        <option value="5y">
+                            5 Years
+                        </option>
+
+                        <option value="3y">
+                            3 Years
+                        </option>
+
+                        <option value="2y">
+                            2 Years
+                        </option>
+
+                        <option value="1y">
+                            1 Year
+                        </option>
+
+                        <option value="6mo">
+                            6 Months
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="chart-placeholder">
+
+                    <canvas
+                        id="stockChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FINANCIAL FUNDAMENTALS
+            ================================================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="small-label">
+                            FUNDAMENTAL ANALYSIS
+                        </div>
+
+                        <h2>
+                            Financial Performance
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="financial-grid">
+
+                    <div>
+
+                        <p>
+                            Revenue
+                        </p>
+
+                        <strong id="revenue"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            Net Income
+                        </p>
+
+                        <strong id="netIncome"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            EBITDA
+                        </p>
+
+                        <strong id="ebitda"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            EPS
+                        </p>
+
+                        <strong id="eps"></strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 GROWTH & MARGINS
+            ================================================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="small-label">
+                            BUSINESS HEALTH
+                        </div>
+
+                        <h2>
+                            Growth & Margins
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="growth-grid">
+
+                    <div>
+
+                        <p>
+                            Revenue Growth
+                        </p>
+
+                        <strong id="revenueGrowth"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            Profit Growth
+                        </p>
+
+                        <strong id="profitGrowth"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            EPS Growth
+                        </p>
+
+                        <strong id="epsGrowth"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            Profit Margin
+                        </p>
+
+                        <strong id="profitMargin"></strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+                            EBITDA Margin
+                        </p>
+
+                        <strong id="ebitdaMargin"></strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 AI INSIGHTS
+            ================================================== -->
+
+            <section
+                class="ai-panel"
+                id="aiInsights"
+                style="display: none;"
+            >
+
+
+                <!-- =================================================
+                     AI HEADER
+                ================================================== -->
+
+                <div class="ai-heading-row">
+
+                    <div class="ai-icon">
+                        ✦
+                    </div>
+
+                    <div class="ai-heading-text">
+
+                        <p class="small-label">
+                            ERIDANI INTELLIGENCE
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     AI SUMMARY
+                ================================================== -->
+
+                <div
+                    class="ai-summary"
+                    id="aiSummary"
+                >
+
+                    <h3>
+                        AI Summary
+                    </h3>
+
+                    <div
+                        id="aiAnswer"
+                        class="ai-answer"
+                    ></div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PERFORMANCE OVERVIEW
+                ================================================== -->
+
+                <div
+                    class="ai-chart-section"
+                >
+
+                    <h3>
+                        Performance Overview
+                    </h3>
+
+
+                    <p class="ai-chart-description">
+
+                        Actual financial values retrieved
+                        from the stock analysis.
+
+                    </p>
+
+
+                    <div class="ai-chart-box">
+
+                        <canvas
+                            id="aiBarChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MARKET SENTIMENT
+                ================================================== -->
+
+                <div
+                    class="ai-chart-section"
+                >
+
+                    <h3>
+                        Market Sentiment
+                    </h3>
+
+
+                    <p class="ai-chart-description">
+
+                        Bullish, Neutral and Bearish signals
+                        calculated from the available stock
+                        metrics.
+
+                    </p>
+
+
+                    <div class="ai-pie-box">
+
+                        <canvas
+                            id="aiPieChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     AI ASSESSMENT
+                ================================================== -->
+
+                <div
+                    class="ai-sentiment"
+                    id="aiSentiment"
+                >
+
+                    <h3>
+                        AI Assessment
+                    </h3>
+
+
+                    <div
+                        id="aiSentimentText"
+                        style="
+                            margin-top: 15px;
+                        "
+                    ></div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     KEY INSIGHTS
+                ================================================== -->
+
+                <div
+                    class="ai-key-insights"
+                    id="aiKeyInsights"
+                >
+
+                    <h3>
+                        Key Insights
+                    </h3>
+
+
+                    <div
+                        id="aiReasons"
+                        style="
+                            margin-top: 15px;
+                        "
+                    ></div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        ERIDANI AI · AI-Powered Stock Research
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         CHART.JS
+    ====================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+
+    <!-- =====================================================
+         ERIDANI AI JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="script.js"
+    ></script>
+
+
+</body>
+
+</html>
